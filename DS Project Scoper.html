@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)file:///C:/Users/moham/Downloads/ds_project_scope_template.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Project Scoper</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0f0e0c; --surface: #19180f; --card: #1f1e14; --border: #2e2d1f;
+    --accent: #e8c84a; --accent2: #a8e890; --text: #e8e5d4; --muted: #7a7860; --input-bg: #141410;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; min-height: 100vh; font-size: 14px; }
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 28px 40px; display: flex; align-items: flex-end; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .header-left h1 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--accent); letter-spacing: -0.5px; }
+  .header-left p { font-size: 11px; color: var(--muted); margin-top: 4px; font-family: 'DM Mono', monospace; letter-spacing: 0.5px; }
+  .btn { background: var(--accent); color: #0f0e0c; border: none; padding: 10px 20px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 13px; border-radius: 6px; cursor: pointer; transition: opacity 0.15s; }
+  .btn:hover { opacity: 0.85; }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); margin-right: 8px; }
+  .btn-ghost:hover { color: var(--text); }
+  .container { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+  .progress-bar { background: var(--border); height: 3px; border-radius: 99px; margin-bottom: 36px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; transition: width 0.4s ease; }
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; overflow: hidden; transition: border-color 0.2s; }
+  .section:focus-within { border-color: var(--accent); }
+  .section-header { padding: 20px 24px 16px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); background: rgba(232,200,74,0.12); padding: 3px 8px; border-radius: 4px; letter-spacing: 1px; flex-shrink: 0; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--text); flex: 1; }
+  .section-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); flex-shrink: 0; transition: background 0.2s; }
+  .section-dot.filled { background: var(--accent2); }
+  .section-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
+  input[type="text"], textarea { background: var(--input-bg); border: 1px solid var(--border); border-radius: 7px; color: var(--text); font-family: 'Outfit', sans-serif; font-size: 14px; padding: 10px 14px; width: 100%; outline: none; transition: border-color 0.15s; resize: vertical; }
+  input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
+  input::placeholder, textarea::placeholder { color: var(--muted); font-size: 13px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); font-size: 12px; color: var(--muted); cursor: pointer; transition: all 0.15s; user-select: none; font-family: 'DM Mono', monospace; }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .tag.active { background: rgba(232,200,74,0.15); border-color: var(--accent); color: var(--accent); }
+  .folder-tree { background: var(--input-bg); border: 1px solid var(--border); border-radius: 7px; padding: 14px 18px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); line-height: 1.9; }
+  .folder-tree .folder { color: var(--accent2); }
+  .folder-tree .file { color: var(--text); }
+  .output-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 200; padding: 20px; overflow-y: auto; }
+  .output-modal.open { display: flex; align-items: flex-start; justify-content: center; }
+  .output-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 32px; max-width: 720px; width: 100%; margin: 40px auto; }
+  .output-card h2 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--accent); margin-bottom: 20px; }
+  pre { background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 20px; font-family: 'DM Mono', monospace; font-size: 12px; line-height: 1.75; color: var(--text); white-space: pre-wrap; max-height: 60vh; overflow-y: auto; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .section-collapsed .section-body { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>DS Project Scoper</h1>
+    <p>PORTFOLIO · PROJECT PLANNING TEMPLATE</p>
+  </div>
+  <div>
+    <button class="btn btn-ghost" onclick="clearAll()">Clear</button>
+    <button class="btn" onclick="exportProject()">Export →</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+  <div class="section" id="sec1">
+    <div class="section-header" onclick="toggleSection(&#39;sec1&#39;)">
+      <span class="section-num">01</span>
+      <span class="section-title">Problem Statement</span>
+      <span class="section-dot" id="dot-sec1"></span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label>Project Name</label>
+        <input type="text" id="proj_name" placeholder="e.g. Customer Churn Predictor" oninput="updateProgress()">
+      </div>
+      <div class="field-group">
+        <label>Problem in 1–2 Sentences</label>
+        <textarea id="problem" rows="3" placeholder="What specific problem are you solving? Keep it sharp." oninput="updateProgress()"></textarea>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label>Who has this problem?</label>
+          <input type="text" id="who" placeholder="e.g. E-commerce companies" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Why does it matter?</label>
+          <input type="text" id="why" placeholder="e.g. Reduces revenue loss by 20%" oninput="updateProgress()">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec2">
+    <div class="section-header" onclick="toggleSection(&#39;sec2&#39;)">
+      <span class="section-num">02</span>
+      <span class="section-title">Dataset</span>
+      <span class="section-dot" id="dot-sec2"></span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label>Data Source</label>
+        <input type="text" id="data_source" placeholder="e.g. Kaggle, UCI, OpenWeather API, Scraped, Synthetic" oninput="updateProgress()">
+      </div>
+      <div class="field-group">
+        <label>Data Availability</label>
+        <div class="tag-row">
+          <span class="tag" onclick="selectTag(this,&#39;avail&#39;,&#39;Yes — linked/downloaded&#39;)">Yes — linked/downloaded</span>
+          <span class="tag" onclick="selectTag(this,&#39;avail&#39;,&#39;Yes — needs API key&#39;)">Yes — needs API key</span>
+          <span class="tag" onclick="selectTag(this,&#39;avail&#39;,&#39;Needs sourcing&#39;)">Needs sourcing</span>
+          <span class="tag" onclick="selectTag(this,&#39;avail&#39;,&#39;Will generate synthetic&#39;)">Will generate synthetic</span>
+        </div>
+        <input type="hidden" id="avail">
+      </div>
+      <div class="field-group">
+        <label>Key Features / Variables</label>
+        <textarea id="features" rows="2" placeholder="List main columns or features you&#39;ll be working with" oninput="updateProgress()"></textarea>
+      </div>
+      <div class="field-group">
+        <label>Known Data Limitations</label>
+        <textarea id="limitations" rows="2" placeholder="e.g. class imbalance, missing values, limited time range" oninput="updateProgress()"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec3">
+    <div class="section-header" onclick="toggleSection(&#39;sec3&#39;)">
+      <span class="section-num">03</span>
+      <span class="section-title">Goal &amp; Success Metric</span>
+      <span class="section-dot" id="dot-sec3"></span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label>Problem Type</label>
+        <div class="tag-row">
+          <span class="tag" onclick="selectTag(this,&#39;prob_type&#39;,&#39;Classification&#39;)">Classification</span>
+          <span class="tag" onclick="selectTag(this,&#39;prob_type&#39;,&#39;Regression&#39;)">Regression</span>
+          <span class="tag" onclick="selectTag(this,&#39;prob_type&#39;,&#39;Clustering&#39;)">Clustering</span>
+          <span class="tag" onclick="selectTag(this,&#39;prob_type&#39;,&#39;NLP&#39;)">NLP</span>
+          <span class="tag" onclick="selectTag(this,&#39;prob_type&#39;,&#39;Time Series&#39;)">Time Series</span>
+          <span class="tag" onclick="selectTag(this,&#39;prob_type&#39;,&#39;Recommendation&#39;)">Recommendation</span>
+          <span class="tag" onclick="selectTag(this,&#39;prob_type&#39;,&#39;Computer Vision&#39;)">Computer Vision</span>
+        </div>
+        <input type="hidden" id="prob_type">
+      </div>
+      <div class="field-group">
+        <label>Definition of "Done Well"</label>
+        <input type="text" id="done_well" placeholder="e.g. F1-score &gt; 0.80, RMSE &lt; 5, actionable dashboard" oninput="updateProgress()">
+      </div>
+      <div class="field-group">
+        <label>Evaluation Strategy</label>
+        <div class="tag-row">
+          <span class="tag" onclick="selectTag(this,&#39;eval_strat&#39;,&#39;Train/Test Split&#39;)">Train/Test Split</span>
+          <span class="tag" onclick="selectTag(this,&#39;eval_strat&#39;,&#39;k-Fold Cross-Validation&#39;)">k-Fold CV</span>
+          <span class="tag" onclick="selectTag(this,&#39;eval_strat&#39;,&#39;Time-based Split&#39;)">Time-based Split</span>
+          <span class="tag" onclick="selectTag(this,&#39;eval_strat&#39;,&#39;Holdout Set&#39;)">Holdout Set</span>
+        </div>
+        <input type="hidden" id="eval_strat">
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec4">
+    <div class="section-header" onclick="toggleSection(&#39;sec4&#39;)">
+      <span class="section-num">04</span>
+      <span class="section-title">Tech Stack</span>
+      <span class="section-dot" id="dot-sec4"></span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label>Language</label>
+        <div class="tag-row">
+          <span class="tag" onclick="selectTag(this,&#39;lang&#39;,&#39;Python&#39;)">Python</span>
+          <span class="tag" onclick="selectTag(this,&#39;lang&#39;,&#39;R&#39;)">R</span>
+          <span class="tag" onclick="selectTag(this,&#39;lang&#39;,&#39;SQL + Python&#39;)">SQL + Python</span>
+        </div>
+        <input type="hidden" id="lang">
+      </div>
+      <div class="field-group">
+        <label>Core Libraries</label>
+        <input type="text" id="libs" placeholder="e.g. pandas, scikit-learn, XGBoost, matplotlib, NLTK" oninput="updateProgress()">
+      </div>
+      <div class="field-group">
+        <label>Front-end / Visualization</label>
+        <div class="tag-row">
+          <span class="tag" onclick="selectTag(this,&#39;viz&#39;,&#39;Streamlit&#39;)">Streamlit</span>
+          <span class="tag" onclick="selectTag(this,&#39;viz&#39;,&#39;Gradio&#39;)">Gradio</span>
+          <span class="tag" onclick="selectTag(this,&#39;viz&#39;,&#39;Power BI&#39;)">Power BI</span>
+          <span class="tag" onclick="selectTag(this,&#39;viz&#39;,&#39;Tableau&#39;)">Tableau</span>
+          <span class="tag" onclick="selectTag(this,&#39;viz&#39;,&#39;Plotly Dash&#39;)">Plotly Dash</span>
+          <span class="tag" onclick="selectTag(this,&#39;viz&#39;,&#39;None — notebook only&#39;)">None (notebook)</span>
+        </div>
+        <input type="hidden" id="viz">
+      </div>
+      <div class="field-group">
+        <label>Deployment / Hosting</label>
+        <div class="tag-row">
+          <span class="tag" onclick="selectTag(this,&#39;deploy&#39;,&#39;GitHub + Streamlit Cloud&#39;)">GitHub + Streamlit Cloud</span>
+          <span class="tag" onclick="selectTag(this,&#39;deploy&#39;,&#39;GitHub + Hugging Face&#39;)">GitHub + Hugging Face</span>
+          <span class="tag" onclick="selectTag(this,&#39;deploy&#39;,&#39;GitHub + Vercel&#39;)">GitHub + Vercel</span>
+          <span class="tag" onclick="selectTag(this,&#39;deploy&#39;,&#39;Kaggle / Colab only&#39;)">Kaggle / Colab</span>
+        </div>
+        <input type="hidden" id="deploy">
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec5">
+    <div class="section-header" onclick="toggleSection(&#39;sec5&#39;)">
+      <span class="section-num">05</span>
+      <span class="section-title">Narrative &amp; Audience</span>
+      <span class="section-dot" id="dot-sec5"></span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label>Who is reading this project?</label>
+        <div class="tag-row">
+          <span class="tag" onclick="selectTag(this,&#39;reader&#39;,&#39;Recruiters&#39;)">Recruiters</span>
+          <span class="tag" onclick="selectTag(this,&#39;reader&#39;,&#39;Data / Analytics Teams&#39;)">Data Teams</span>
+          <span class="tag" onclick="selectTag(this,&#39;reader&#39;,&#39;Technical Hiring Managers&#39;)">Tech Hiring Managers</span>
+          <span class="tag" onclick="selectTag(this,&#39;reader&#39;,&#39;Domain Experts / Clients&#39;)">Domain Experts</span>
+          <span class="tag" onclick="selectTag(this,&#39;reader&#39;,&#39;Academic Reviewers&#39;)">Academic</span>
+        </div>
+        <input type="hidden" id="reader">
+      </div>
+      <div class="field-group">
+        <label>Skill This Project Showcases</label>
+        <input type="text" id="skill_focus" placeholder="e.g. feature engineering, NLP pipelines, model deployment" oninput="updateProgress()">
+      </div>
+      <div class="field-group">
+        <label>Project Story (2–3 sentences)</label>
+        <textarea id="story" rows="3" placeholder="What&#39;s the end-to-end narrative a reader will follow? What&#39;s the hook?" oninput="updateProgress()"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec6">
+    <div class="section-header" onclick="toggleSection(&#39;sec6&#39;)">
+      <span class="section-num">06</span>
+      <span class="section-title">Project Structure</span>
+      <span class="section-dot" id="dot-sec6"></span>
+    </div>
+    <div class="section-body">
+      <div class="folder-tree">
+        <span class="folder">📁 project-name/</span><br>
+        &nbsp;&nbsp;<span class="folder">📁 data/</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">📄 raw/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← original untouched data</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">📄 processed/ ← cleaned, feature-engineered</span><br>
+        &nbsp;&nbsp;<span class="folder">📁 notebooks/</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">📄 01_EDA.ipynb</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">📄 02_modeling.ipynb</span><br>
+        &nbsp;&nbsp;<span class="folder">📁 src/</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">📄 preprocess.py</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">📄 train.py</span><br>
+        &nbsp;&nbsp;<span class="folder">📁 outputs/</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">📄 charts/ &nbsp;&nbsp;&nbsp;← visuals for README</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">📄 model.pkl</span><br>
+        &nbsp;&nbsp;<span class="file">📄 requirements.txt</span><br>
+        &nbsp;&nbsp;<span class="file">📄 README.md &nbsp;&nbsp;&nbsp;← most important file</span>
+      </div>
+      <div class="field-group">
+        <label>Additional Folders Needed?</label>
+        <input type="text" id="extra_folders" placeholder="e.g. app/ for Streamlit, tests/ for unit tests" oninput="updateProgress()">
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec7">
+    <div class="section-header" onclick="toggleSection(&#39;sec7&#39;)">
+      <span class="section-num">07</span>
+      <span class="section-title">README Plan</span>
+      <span class="section-dot" id="dot-sec7"></span>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label>One-line README Hook</label>
+        <input type="text" id="readme_hook" placeholder="e.g. Predict churn with 87% accuracy using XGBoost + SHAP explainability" oninput="updateProgress()">
+      </div>
+      <div class="field-group">
+        <label>Key Sections to Include</label>
+        <div class="tag-row" id="readme_tags">
+          <span class="tag active" onclick="toggleMultiTag(this)">Problem</span>
+          <span class="tag active" onclick="toggleMultiTag(this)">Data Overview</span>
+          <span class="tag active" onclick="toggleMultiTag(this)">Approach</span>
+          <span class="tag active" onclick="toggleMultiTag(this)">Results</span>
+          <span class="tag active" onclick="toggleMultiTag(this)">How to Run</span>
+          <span class="tag" onclick="toggleMultiTag(this)">Demo GIF</span>
+          <span class="tag" onclick="toggleMultiTag(this)">Future Work</span>
+          <span class="tag" onclick="toggleMultiTag(this)">References</span>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Key Result to Highlight</label>
+        <input type="text" id="key_result" placeholder="e.g. 0.86 F1-score; SHAP shows &#39;contract_type&#39; as top churn driver" oninput="updateProgress()">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="output-modal" id="exportModal">
+  <div class="output-card">
+    <h2>📋 Project Scope Export</h2>
+    <pre id="exportText"></pre>
+    <div class="modal-actions">
+      <button class="btn" onclick="copyExport()">Copy to Clipboard</button>
+      <button class="btn btn-ghost" onclick="document.getElementById(&#39;exportModal&#39;).classList.remove(&#39;open&#39;)">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function selectTag(el, field, value) {
+    el.parentElement.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById(field).value = value;
+    updateProgress();
+  }
+  function toggleMultiTag(el) { el.classList.toggle('active'); updateProgress(); }
+  function toggleSection(id) { document.getElementById(id).classList.toggle('section-collapsed'); }
+  function getVal(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function getActiveTags(containerId) {
+    const c = document.getElementById(containerId);
+    if (!c) return '';
+    return Array.from(c.querySelectorAll('.tag.active')).map(t => t.textContent).join(', ');
+  }
+  function updateProgress() {
+    const fields = ['proj_name','problem','who','why','data_source','features','done_well','libs','skill_focus','story','readme_hook','key_result'];
+    const tags = ['prob_type','lang','viz','deploy','reader','avail','eval_strat'];
+    let filled = 0, total = fields.length + tags.length;
+    fields.forEach(f => { if (getVal(f)) filled++; });
+    tags.forEach(t => { if (getVal(t)) filled++; });
+    document.getElementById('progressFill').style.width = Math.round((filled/total)*100) + '%';
+    updateDot('sec1',['proj_name','problem','who','why']);
+    updateDot('sec2',['data_source','features']);
+    updateDot('sec3',['done_well','prob_type','eval_strat']);
+    updateDot('sec4',['lang','libs','viz','deploy']);
+    updateDot('sec5',['skill_focus','story','reader']);
+    updateDot('sec6',['extra_folders']);
+    updateDot('sec7',['readme_hook','key_result']);
+  }
+  function updateDot(secId, fieldIds) {
+    const dot = document.getElementById('dot-'+secId);
+    dot.classList.toggle('filled', fieldIds.some(f => getVal(f)));
+  }
+  function exportProject() {
+    const name = getVal('proj_name') || 'Untitled Project';
+    const lines = [
+      '═══════════════════════════════════════════════',
+      '  DS PROJECT SCOPE: ' + name.toUpperCase(),
+      '═══════════════════════════════════════════════',
+      '',
+      '[ 01 ] PROBLEM STATEMENT',
+      '─────────────────────────────────────────────',
+      'Problem:    ' + (getVal('problem') || '—'),
+      'Who:        ' + (getVal('who') || '—'),
+      'Why:        ' + (getVal('why') || '—'),
+      '',
+      '[ 02 ] DATASET',
+      '─────────────────────────────────────────────',
+      'Source:     ' + (getVal('data_source') || '—'),
+      'Available:  ' + (getVal('avail') || '—'),
+      'Features:   ' + (getVal('features') || '—'),
+      'Limits:     ' + (getVal('limitations') || '—'),
+      '',
+      '[ 03 ] GOAL & METRIC',
+      '─────────────────────────────────────────────',
+      'Type:       ' + (getVal('prob_type') || '—'),
+      'Done When:  ' + (getVal('done_well') || '—'),
+      'Evaluation: ' + (getVal('eval_strat') || '—'),
+      '',
+      '[ 04 ] TECH STACK',
+      '─────────────────────────────────────────────',
+      'Language:   ' + (getVal('lang') || '—'),
+      'Libraries:  ' + (getVal('libs') || '—'),
+      'Front-end:  ' + (getVal('viz') || '—'),
+      'Deploy:     ' + (getVal('deploy') || '—'),
+      '',
+      '[ 05 ] NARRATIVE & AUDIENCE',
+      '─────────────────────────────────────────────',
+      'Reader:     ' + (getVal('reader') || '—'),
+      'Skill:      ' + (getVal('skill_focus') || '—'),
+      'Story:      ' + (getVal('story') || '—'),
+      '',
+      '[ 06 ] PROJECT STRUCTURE',
+      '─────────────────────────────────────────────',
+      'project/',
+      '  data/raw/  data/processed/',
+      '  notebooks/  src/  outputs/',
+      '  requirements.txt  README.md',
+      'Extra:      ' + (getVal('extra_folders') || '—'),
+      '',
+      '[ 07 ] README PLAN',
+      '─────────────────────────────────────────────',
+      'Hook:       ' + (getVal('readme_hook') || '—'),
+      'Sections:   ' + (getActiveTags('readme_tags') || '—'),
+      'Key Result: ' + (getVal('key_result') || '—'),
+      '',
+      '═══════════════════════════════════════════════',
+    ];
+    document.getElementById('exportText').textContent = lines.join('\n');
+    document.getElementById('exportModal').classList.add('open');
+  }
+  function copyExport() {
+    navigator.clipboard.writeText(document.getElementById('exportText').textContent).then(() => {
+      event.target.textContent = 'Copied ✓';
+      setTimeout(() => event.target.textContent = 'Copy to Clipboard', 2000);
+    });
+  }
+  function clearAll() {
+    if (!confirm('Clear all fields?')) return;
+    document.querySelectorAll('input[type="text"], textarea').forEach(el => el.value = '');
+    document.querySelectorAll('.tag.active').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('#readme_tags .tag').forEach((t,i) => { if (i < 5) t.classList.add('active'); });
+    updateProgress();
+  }
+  updateProgress();
+</script>
+
+
+</body></html>
